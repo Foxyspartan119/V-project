@@ -1,0 +1,173 @@
+:root {
+    --primary-color: #ff4d6d;
+    --text-glow: 0 0 10px rgba(255, 77, 109, 0.8);
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #050510;
+    font-family: 'Montserrat', sans-serif;
+}
+
+canvas {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+}
+
+#text-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    text-align: center;
+    width: 90%;
+    pointer-events: none;
+}
+
+.message {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.5rem;
+    color: #fff;
+    text-shadow: var(--text-glow);
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+    position: absolute;
+    width: 100%;
+    left: 0;
+}
+
+.message.visible {
+    opacity: 1;
+}
+
+#finalButton {
+    display: none;
+    position: absolute;
+    z-index: 10;
+    top: 60%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 12px 24px;
+    background: transparent;
+    border: 2px solid var(--primary-color);
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.2rem;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 15px rgba(255, 77, 109, 0.3);
+    width: 80%; /* Full width on mobile */
+    white-space: normal;
+    line-height: 1.5;
+    font-size: 1.1rem;
+}
+
+#finalButton:hover {
+    background: var(--primary-color);
+    box-shadow: 0 0 25px rgba(255, 77, 109, 0.6);
+}
+
+.hidden {
+    display: none !important;
+}
+
+#modal {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 20;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: #1a1a2e;
+    padding: 40px;
+    border-radius: 15px;
+    border: 1px solid var(--primary-color);
+    text-align: center;
+    color: white;
+    
+    /* ESTO ES LO NUEVO QUE ARREGLA EL AMONTONAMIENTO */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px; /* Espacio entre el corazón, texto y botones */
+    min-width: 300px; /* Para que no se vea muy flaquito en cel */
+}
+
+.modal-content p {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+}
+
+.modal-buttons button {
+    padding: 10px 20px;
+    margin: 0 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+@media (max-width: 600px) {
+    .message {
+        font-size: 1.8rem;
+        padding: 0 10px;
+    }
+}
+
+/* --- CORAZÓN PERFECTO --- */
+.heart-container {
+    position: relative;
+    width: 60px;  /* Hice el contenedor más chico para que no estorbe */
+    height: 60px;
+    margin-bottom: 10px;
+}
+
+.heart {
+    background-color: var(--primary-color);
+    width: 50px;
+    height: 50px;
+    position: relative;
+    transform: rotate(-45deg);
+    animation: heartbeat 1.2s infinite;
+    box-shadow: 0 0 20px rgba(255, 77, 109, 0.6);
+    margin-top: 15px; /* Ajuste para centrarlo visualmente */
+}
+
+.heart::before,
+.heart::after {
+    content: "";
+    background-color: var(--primary-color);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    position: absolute;
+}
+
+.heart::before {
+    top: -25px;
+    left: 0;
+}
+
+.heart::after {
+    top: 0;
+    left: 25px;
+}
+
+@keyframes heartbeat {
+    0% { transform: rotate(-45deg) scale(1); }
+    15% { transform: rotate(-45deg) scale(1.1); }
+    30% { transform: rotate(-45deg) scale(1); }
+    45% { transform: rotate(-45deg) scale(1.1); }
+    100% { transform: rotate(-45deg) scale(1); }
+}
